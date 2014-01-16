@@ -1,0 +1,5 @@
+-- MDX Queries: Finance DW
+SELECT [Measures].[Amount] ON COLUMNS, [Date].[Year].Members ON ROWS FROM [Finance-Accounting-Data-Warehouse]
+SELECT [Measures].[Amount] ON COLUMNS, TOPCOUNT([Product].[Name].Members, 10, [Measures].[Amount]) ON ROWS FROM [Finance-Accounting-Data-Warehouse]
+WITH MEMBER [Measures].[YTD] AS AGGREGATE(YTD([Date].[Month]), [Measures].[Amount])
+SELECT {[Measures].[Amount], [Measures].[YTD]} ON COLUMNS, [Date].[Year].Members ON ROWS FROM [Finance-Accounting-Data-Warehouse]
